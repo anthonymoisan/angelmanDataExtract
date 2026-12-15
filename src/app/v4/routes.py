@@ -42,7 +42,7 @@ def map_spainASA_es():
 @bp.get("/resources/ASA_Spain/MapASASpain_English")
 @require_basic
 @ratelimit(5)
-def map_spain_en():
+def map_spainASA_en():
     return _read_table_as_json("T_MapASASpain_English")
 
 

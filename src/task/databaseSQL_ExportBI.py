@@ -84,7 +84,7 @@ def export_mapLatam_English():
     export_Table("T_MapLatam_English","Latam/createMapLatam_English.sql", reader)
 
 def export_mapPoland_Polish():
-    reader = expPoland.T_MapPoland()
+    reader = expPoland.T_MapPoland_PL()
     export_Table("T_MapPoland_Polish","Poland/createMapPoland_Polish.sql", reader)
 
 def export_mapPoland_English():
@@ -220,6 +220,7 @@ def safe_export(export_func, label):
 def main():
     start = time.time()
     try:
+
         safe_export(export_DifficultiesSA_English, "DifficultiesSA EN")
         safe_export(export_capabilities_English, "Capabilities FR")
         safe_export(export_mapFrance_French, "Map France FR")
@@ -274,7 +275,6 @@ def main():
         safe_export(export_mapGlobal, "Map Global")
 
         safe_export(export_mapASConnect, "Map AS Connect")
-        
 
         elapsed = time.time() - start
         logger.info(f"\n✅ All exports are ok with an execution time in {elapsed:.2f} secondes.")
