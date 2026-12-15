@@ -27,7 +27,8 @@ def _buildDataframeMapSpain_EN():
         df.columns = df.iloc[0]      # La première ligne devient les noms de colonnes
         df = df[1:].reset_index(drop=True)  # Supprimer la première ligne devenue inutile
         df = df.map(lambda x: x.strip() if isinstance(x, str) else x)
-        df.rename(columns={"Id" : "id", "Genotype" : "genotype", "Gender" : "gender", "Postal_Code" : "postalCode", "Age" : "age"},inplace=True)
+        df = df[['Id', 'Genotype', 'Gender', 'Postal_Code', 'Age', 'TechnicalKey' ]]
+        df.rename(columns={"Id" : "id", "Genotype" : "genotype", "Gender" : "gender", "Postal_Code" : "postalCode", "Age" : "age", "TechnicalKey": "technicalKey"},inplace=True)
             
         return df
 

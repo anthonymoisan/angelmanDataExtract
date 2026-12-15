@@ -12,5 +12,6 @@ CREATE TABLE T_MapSpain_English (
     latitude DECIMAL(9,6) NULL,
     longitude DECIMAL(9,6) NULL,
     age VARBINARY(64) NOT NULL,
-    groupAge VARBINARY(512) NOT NULL
+    groupAge VARBINARY(512) NOT NULL,
+    technicalKey VARBINARY(512) NOT NULL
 );
