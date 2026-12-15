@@ -238,3 +238,8 @@ data/Picture/kiosque.jpeg
 src/app/v5/public/proxy_message.py
 data/Picture/~$AS_people_4000_generated.xlsx
 .gitignore
+src/app/uploads/message_attachments/fac4391a265945e0a55b76bbeaf40488.png
+src/app/uploads/message_attachments/b90ca79752aa43f19e37c5c2029789b3.png
+src/app/uploads/message_attachments/3e7c5305ccf044079c6b8cf207e0716a.png
+data/Picture/AS_people_4000_generated.xlsx
+doc/MigrationTranslation.txt
