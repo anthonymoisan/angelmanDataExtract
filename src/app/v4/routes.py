@@ -33,6 +33,18 @@ def map_spain_es():
 def map_spain_en():
     return _read_table_as_json("T_MapSpain_English")
 
+@bp.get("/resources/ASA_Spain/MapASASpain_Spanish")
+@require_basic
+@ratelimit(5)
+def map_spainASA_es():
+    return _read_table_as_json("T_MapASASpain_Spanish")
+
+@bp.get("/resources/ASA_Spain/MapASASpain_English")
+@require_basic
+@ratelimit(5)
+def map_spain_en():
+    return _read_table_as_json("T_MapASASpain_English")
+
 
 # -------- Italy --------
 @bp.get("/resources/Italy/MapItaly_English")

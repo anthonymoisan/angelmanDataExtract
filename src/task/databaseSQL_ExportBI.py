@@ -9,6 +9,7 @@ import exportBI.exportFrance as expFrance
 import exportBI.exportLatam as expLatam
 import exportBI.exportPoland as expPoland
 import exportBI.exportSpain as expSpain
+import exportBI.exportSpainASA as expASASpain
 import exportBI.exportGlobal as expGlobal
 import exportBI.exportAustralia as expAustralia
 import exportBI.exportUSA as expUSA
@@ -91,12 +92,22 @@ def export_mapPoland_English():
     export_Table("T_MapPoland_English","Poland/createMapPoland_English.sql", reader)
 
 def export_mapSpain_Spanish():
-    reader = expSpain.T_MapSpain()
-    export_Table("T_MapSpain_Spanish","Spain/createMapSpain_Spanish.sql", reader)
+    reader = expSpain.T_MapSpain_SP()
+    export_Table("T_MapSpain_Spanish","FAST Spain/createMapSpain_Spanish.sql", reader)
 
 def export_mapSpain_English():
     reader = expSpain.T_MapSpain_EN()
-    export_Table("T_MapSpain_English","Spain/createMapSpain_English.sql", reader)
+    export_Table("T_MapSpain_English","FAST Spain/createMapSpain_English.sql", reader)
+
+
+def export_mapASASpain_Spanish():
+    reader = expASASpain.T_MapASASpain_SP()
+    export_Table("T_MapASASpain_Spanish","ASA Spain/createMapASASpain_Spanish.sql", reader)
+
+def export_mapASASpain_English():
+    reader = expASASpain.T_MapASASpain_EN()
+    export_Table("T_MapASASpain_English","ASA Spain/createMapASASpain_English.sql", reader)
+
 
 def export_mapAustralia_English():
     reader = expAustralia.T_MapAustralia_EN()
@@ -224,8 +235,13 @@ def main():
         safe_export(export_mapPoland_English, "Map Poland EN")
         safe_export(export_mapSpain_Spanish, "Map Spain ES")
         safe_export(export_mapSpain_English, "Map Spain EN")
+        safe_export(export_mapASASpain_Spanish, "Map ASA Spain ES")
+        safe_export(export_mapASASpain_English, "Map ASA Spain EN")
+
         safe_export(export_mapAustralia_English, "Map Australia EN")
+        
         safe_export(export_mapUSA_English, "Map USA EN")
+        
         safe_export(export_mapCanada_English, "Map Canada EN")
         safe_export(export_mapUK_English, "Map UK EN")
         safe_export(export_mapItaly_English, "Map Italy EN")
@@ -258,6 +274,7 @@ def main():
         safe_export(export_mapGlobal, "Map Global")
 
         safe_export(export_mapASConnect, "Map AS Connect")
+        
 
         elapsed = time.time() - start
         logger.info(f"\n✅ All exports are ok with an execution time in {elapsed:.2f} secondes.")
