@@ -10,7 +10,7 @@ from configparser import ConfigParser
 from datetime import date, datetime
 from typing import Union
 from argon2 import PasswordHasher
-from argon2.exceptions import VerifyMismatchError, VerificationError, InvalidHash
+from argon2.exceptions import VerifyMismatchError, VerificationError, InvalidHashError
 from cryptography.fernet import Fernet
 
 # --- Chargement clé Fernet depuis Config4.ini ---
@@ -56,7 +56,7 @@ def password_needs_rehash(stored_hash_bytes: bytes) -> bool:
         return True
     try:
         return _ph.check_needs_rehash(stored_hash_bytes.decode("utf-8"))
-    except InvalidHash:
+    except InvalidHashError:
         return True
 
 # -----------------------------

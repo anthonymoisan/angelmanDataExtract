@@ -42,6 +42,7 @@ def _transformersMapHungary(df):
         lambda dob: today.year - dob.year - ((today.month, today.day) < (dob.month, dob.day))
     )
 
+    df["genotype"] = df["genotype"].replace("deletion","Deletion")
     df["genotype"] = df["genotype"].replace("UBE3A mutation","Mutation")
     
     df['age'] = pd.to_numeric(df['age'], errors='coerce')
