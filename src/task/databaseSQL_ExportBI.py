@@ -25,7 +25,7 @@ import exportBI.exportMalaysia as expMalaysia
 import exportBI.exportTurkey as expTurkey
 import exportBI.exportHungary as expHungary
 import exportBI.exportASConnect as expASConnect
-
+import exportBI.exportOceania as expOceania
 from tools.utilsTools import export_Table, send_email_alert
 import time
 import logging
@@ -110,7 +110,7 @@ def export_mapASASpain_English():
 
 
 def export_mapAustralia_English():
-    reader = expAustralia.T_MapAustralia_EN()
+    reader = expOceania.T_MapOceania_EN()
     export_Table("T_MapAustralia_English","Australia/createMapAustralia_English.sql", reader)
 
 def export_mapUSA_English():
@@ -221,6 +221,7 @@ def main():
     start = time.time()
     try:
 
+        '''
         safe_export(export_DifficultiesSA_English, "DifficultiesSA EN")
         safe_export(export_capabilities_English, "Capabilities FR")
         safe_export(export_mapFrance_French, "Map France FR")
@@ -275,6 +276,9 @@ def main():
         safe_export(export_mapGlobal, "Map Global")
 
         safe_export(export_mapASConnect, "Map AS Connect")
+        '''
+        safe_export(export_mapAustralia_English, "Map Australia EN")
+                
 
         elapsed = time.time() - start
         logger.info(f"\n✅ All exports are ok with an execution time in {elapsed:.2f} secondes.")
