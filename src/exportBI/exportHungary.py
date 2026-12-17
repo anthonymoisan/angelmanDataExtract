@@ -265,26 +265,12 @@ class T_MapHungary_EN(T_ReaderAbstract):
         self.df = _transformersMapHungary_EN(self.df)
         return self.df
 
-'''
-class T_MapPoland_PL():
-    
-    def readData(self):
-        self.df = _buildDataframeMapPoland_EN()
-        self.df = _transformersMapPoland_EN(self.df)
-        self.df = _transformersMapPoland_PL(self.df)
-        return self.df
-'''
 
 if __name__ == "__main__": 
     reader = T_MapHungary_EN()
     df = reader.readData()
 
-    '''
-    reader = T_MapPoland_PL()
-    df = reader.readData()
-    '''
-
     print(df.head())
     print(df.shape)
-    df.to_excel("Hungary.xlsx")
+    #df.to_excel("Hungary.xlsx")
     
