@@ -27,6 +27,7 @@ import exportBI.exportHungary as expHungary
 import exportBI.exportASConnect as expASConnect
 import exportBI.exportOceania as expOceania
 import exportBI.exportNetherland as expNetherland
+import exportBI.exportPortugual as expPortugal
 import exportBI.exportSpainCombined as expSpainCombined
 from tools.utilsTools import export_Table, send_email_alert
 import time
@@ -217,6 +218,10 @@ def export_mapNetherland_English():
     reader = expNetherland.T_MapNetherland_EN()
     export_Table("T_MapNetherland_English", "Netherland/createMapNetherland_English.sql", reader)
 
+def export_mapPortugual_English():
+    reader = expPortugal.T_MapPortugal_EN()
+    export_Table("T_MapPortugal_English", "Portugual/createMapPortugual_English.sql", reader)
+
 def export_mapGlobal():
     reader = expGlobal.T_MapGlobal()
     export_Table("T_MapGlobal", "Global/createMapGlobal.sql", reader)
@@ -294,8 +299,8 @@ def main():
 
         safe_export(export_mapASConnect, "Map AS Connect")
         '''
-
-        safe_export(export_mapCanada_English, "Map Canada EN")
+        safe_export(export_mapPortugual_English, "Map Portugal EN")
+        #safe_export(export_mapCanada_English, "Map Canada EN")
         #safe_export(export_SpainCombined_English, "Map Spain Combined EN")   
 
         elapsed = time.time() - start

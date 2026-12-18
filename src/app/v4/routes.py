@@ -199,3 +199,9 @@ def map_hungary_hu():
 @ratelimit(5)
 def map_netherland_en():
     return _read_table_as_json("T_MapNetherland_English")
+
+# -------- Portugal --------
+@bp.get("/resources/Portugual/MapPortugual_English")
+@ratelimit(5)
+def map_portugal_en():
+    return _read_table_as_json("T_MapPortugal_English")
