@@ -26,6 +26,8 @@ import exportBI.exportTurkey as expTurkey
 import exportBI.exportHungary as expHungary
 import exportBI.exportASConnect as expASConnect
 import exportBI.exportOceania as expOceania
+import exportBI.exportNetherland as expNetherland
+import exportBI.exportSpainCombined as expSpainCombined
 from tools.utilsTools import export_Table, send_email_alert
 import time
 import logging
@@ -34,6 +36,16 @@ from tools.logger import setup_logger
 # Set up logger
 logger = setup_logger(debug=False)
 
+
+
+def export_SpainCombined_English():
+    """
+    Method to read SpainCombined in English
+    """
+    reader = expSpainCombined.T_MapSpainCombined_EN()
+    # Export the combined DataFrame to a new table
+    export_Table("T_MapSpainCombined_English", "SpainCombined/createMapSpainCombined_English.sql", reader)
+    
 
 def export_RegionsDepartements_French():
     """
@@ -201,6 +213,10 @@ def export_mapHungary_Hungarian():
     reader = expHungary.T_MapHungary_HU()
     export_Table("T_MapHungary_Hungarian", "Hungary/createMapHungary_Hungarian.sql", reader)
 
+def export_mapNetherland_English():
+    reader = expNetherland.T_MapNetherland_EN()
+    export_Table("T_MapNetherland_English", "Netherland/createMapNetherland_English.sql", reader)
+
 def export_mapGlobal():
     reader = expGlobal.T_MapGlobal()
     export_Table("T_MapGlobal", "Global/createMapGlobal.sql", reader)
@@ -221,7 +237,6 @@ def main():
     start = time.time()
     try:
 
-        '''
         safe_export(export_DifficultiesSA_English, "DifficultiesSA EN")
         safe_export(export_capabilities_English, "Capabilities FR")
         safe_export(export_mapFrance_French, "Map France FR")
@@ -272,13 +287,14 @@ def main():
 
         safe_export(export_mapHungary_English, "Map Hungary EN")
         safe_export(export_mapHungary_Hungarian, "Map Hungary HU")
+
+        safe_export(export_mapNetherland_English, "Map Netherland EN")
         
         safe_export(export_mapGlobal, "Map Global")
 
         safe_export(export_mapASConnect, "Map AS Connect")
-        '''
-        safe_export(export_mapAustralia_English, "Map Australia EN")
-                
+        
+        #safe_export(export_SpainCombined_English, "Map Spain Combined EN")   
 
         elapsed = time.time() - start
         logger.info(f"\n✅ All exports are ok with an execution time in {elapsed:.2f} secondes.")

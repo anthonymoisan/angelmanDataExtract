@@ -75,6 +75,72 @@ def union_no_dupes_many(
     cols = [key] + [c for c in out.columns if c != key]
     return out[cols]
 
+def aggregate_dataframes(
+    dataframes: Iterable[pd.DataFrame],
+    key: str,
+    strategy: Union[str, Callable] = "first_non_null",
+    drop_missing_keys: bool = True,
+    normalize_key: bool = True
+) -> pd.DataFrame:
+
+    dataframes = list(dataframes)
+
+    if not dataframes:
+        return pd.DataFrame()
+
+    prepared_dataframes = []
+    base_cols = dataframes[0].columns.tolist()
+
+    for i, df in enumerate(dataframes, start=1):
+
+        df = df.copy()
+
+        print(f"DataFrame #{i}: {len(df)} rows")
+
+        # Vérification de la clé
+        if key not in df.columns:
+            raise ValueError(
+                f"Clé '{key}' absente du DataFrame #{i}"
+            )
+
+        # Vérification des colonnes
+        missing_cols = set(base_cols) - set(df.columns)
+        extra_cols = set(df.columns) - set(base_cols)
+
+        if missing_cols or extra_cols:
+            raise ValueError(
+                f"DataFrame #{i}: "
+                f"missing columns={missing_cols}, "
+                f"extra columns={extra_cols}"
+            )
+
+        # Harmonisation de l'ordre des colonnes
+        df = df[base_cols]
+
+        # Normalisation de la clé
+        df = normalize_key_column(
+            df,
+            key,
+            drop_missing_keys,
+            normalize_key
+        )
+
+        print(f"DataFrame #{i} after normalization: {len(df)} rows")
+        print(f"Unique keys: {df[key].nunique()}")
+
+        prepared_dataframes.append(df)
+
+    # Agrégation
+    result = union_no_dupes_many(
+        prepared_dataframes,
+        key=key,
+        agg=strategy
+    )
+
+    print(f"Total input rows: {sum(len(df) for df in prepared_dataframes)}")
+    print(f"Total output rows: {len(result)}")
+
+    return result
 
 # ----------------- Lecture fichiers -----------------
 def read_dataframe(path: Path) -> pd.DataFrame:
