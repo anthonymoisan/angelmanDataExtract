@@ -130,7 +130,7 @@ def export_mapUSA_English():
     export_Table("T_MapUSA_English","USA/createMapUSA_English.sql", reader)
 
 def export_mapCanada_English():
-    reader = expCanada.T_MapFASTCanada_EN()
+    reader = expCanada.T_MapCanada_EN()
     export_Table("T_MapCanada_English","Canada/createMapCanada_English.sql", reader)
 
 def export_mapUK_English():
@@ -236,7 +236,7 @@ def safe_export(export_func, label):
 def main():
     start = time.time()
     try:
-
+        '''
         safe_export(export_DifficultiesSA_English, "DifficultiesSA EN")
         safe_export(export_capabilities_English, "Capabilities FR")
         safe_export(export_mapFrance_French, "Map France FR")
@@ -293,7 +293,9 @@ def main():
         safe_export(export_mapGlobal, "Map Global")
 
         safe_export(export_mapASConnect, "Map AS Connect")
-        
+        '''
+
+        safe_export(export_mapCanada_English, "Map Canada EN")
         #safe_export(export_SpainCombined_English, "Map Spain Combined EN")   
 
         elapsed = time.time() - start
